@@ -5,20 +5,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Batter & Bake</title>
-    <!-- Font Awesome CDN -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Playwrite+IN+Guides&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Playwrite+IN+Guides&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
     <!-- Header -->
     <header>
-        <!-- Top info bar -->
         <nav class="static-nav">
             <div class="container info">
                 <p><i class="fa-solid fa-location-dot"></i> 210-27 Quadra, Canada</p>
@@ -27,143 +23,156 @@
             <div class="container social">
                 <p>
                     Follow Us:
-                    <span><i class="fa-brands fa-facebook"></i></span>
-                    <span><i class="fa-brands fa-instagram"></i></span>
-                    <span><i class="fa-brands fa-x-twitter"></i></span>
+                    <span class="social-icon"><i class="fa-brands fa-facebook"></i></span>
+                    <span class="social-icon"><i class="fa-brands fa-instagram"></i></span>
+                    <span class="social-icon"><i class="fa-brands fa-x-twitter"></i></span>
                 </p>
             </div>
         </nav>
 
-        <!-- Main navbar -->
         <nav class="fixed-nav">
             <div class="logo">
-                <p>Batter & Bake</p>
+                <p data-scroll="hero">Batter & Bake</p>
             </div>
-
             <div class="menu-links">
-                <p>Home</p>
-                <p>About</p>
-                <p>Menu</p>
-                <p>Our Chefs</p>
-                <p>Contact</p>
+                <p data-scroll="hero">Home</p>
+                <p data-scroll="about">About</p>
+                <p data-scroll="menu">Menu</p>
+                <p data-scroll="chefs">Our Chefs</p>
+                <p data-scroll="contact">Contact</p>
             </div>
-
-
-
             <button class="hamburger"><i class="fa-solid fa-bars"></i></button>
-
         </nav>
     </header>
 
-    <!-- Page content -->
     <main>
-        <!-- hero -->
-        <div class="hero">
+        <!-- Hero -->
+        <section id="hero" class="hero">
             <div class="overlay"></div>
             <div class="hero-content">
                 <h5>Fresh Bakery Item</h5>
-                <h1>Batter & Bake
-                    <br> Where every bite taste of home
-                </h1>
-                <p>
-                    It is a long established fact that a reader will be distracted by
-                    the readable content of a page when looking at its layout.
-                </p>
+                <h1>Batter & Bake<br>Where every bite taste of home</h1>
+                <p>It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.</p>
                 <p>Delicious treats baked fresh every day</p>
-
+                <div class="hero-buttons">
+                    <button class="btn-primary" data-scroll="menu">Explore Menu</button>
+                    <button class="btn-secondary" data-scroll="contact">Contact Us</button>
+                </div>
             </div>
-        </div>
-        </div>
-        <div class="about">
+        </section>
+
+        <!-- About -->
+        <section id="about" class="about">
             <div class="img">
                 <div class="overlay"></div>
             </div>
             <div class="text">
                 <h2>//About Us</h2>
                 <h3>In our bakery you can enjoy fresh baked goods, comfy !</h3>
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Excepturi dignissimos, distinctio repellat
-                    minus corrupti nobis laudantium labore voluptas quasi reprehenderit natus accusantium, ea modi?
-                    Laudantium neque voluptatem architecto molestiae unde.
-                    <br> <br>It is a long established fact that a reader will be distracted by the readable content of a
-                    page when looking at its layout
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Excepturi dignissimos, distinctio repellat minus corrupti nobis laudantium labore voluptas quasi reprehenderit natus accusantium, ea modi? Laudantium neque voluptatem architecto molestiae unde.
+                    <br><br>It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.
                 </p>
-
                 <div class="quality">
                     <span><i class="fa-regular fa-star"></i> Quality Products</span>
-                    <span> <i class="fa-solid fa-cart-shopping"></i> Online Order</span>
-                    <span> <i class="fa-solid fa-cake-candles"></i> Custom Products</span>
+                    <span><i class="fa-solid fa-cart-shopping"></i> Online Order</span>
+                    <span><i class="fa-solid fa-cake-candles"></i> Custom Products</span>
                     <span><i class="fa-solid fa-truck-fast"></i> Home Delivery</span>
-
-
                 </div>
-
             </div>
+        </section>
 
-        </div>
-        <div class="menu">
+        <!-- Menu -->
+        <section id="menu" class="menu">
             <h2>// bakery Menu</h2>
             <h3>Explore The Categories Of <br> Our Bakery Products</h3>
             <div class="cards">
                 <div class="product-card">
-                    <img src="./assets/pexels-suissounet-29043174.png" alt="">
-
+                    <img src="./assets/pexels-suissounet-29043174.png" alt="Crossoat">
                     <div class="text">
                         <h5>Crossoat</h5>
-                        <p>$50 <del> $60</del></p>
+                        <p>$50 <del>$60</del></p>
                     </div>
+                    <button class="card-btn">Add to Cart <i class="fa-solid fa-cart-plus"></i></button>
                 </div>
                 <div class="product-card">
-                    <img src="./assets/pexels-nord6-1775285-removebg-preview.png" alt="">
+                    <img src="./assets/pexels-nord6-1775285-removebg-preview.png" alt="Oreo Cupcakes">
                     <div class="text">
                         <h5>Oreo Cupcakes</h5>
-                        <p>$50 <del> $60</del></p>
+                        <p>$50 <del>$60</del></p>
                     </div>
-
+                    <button class="card-btn">Add to Cart <i class="fa-solid fa-cart-plus"></i></button>
                 </div>
                 <div class="product-card">
-                    <img src="./assets/pexels-vietrov-851029180-29625641.png" alt="">
+                    <img src="./assets/pexels-vietrov-851029180-29625641.png" alt="Macaron">
                     <div class="text">
-                        <h5>Maracon</h5>
-                        <p>$50 <del> $60</del></p>
+                        <h5>Macaron</h5>
+                        <p>$50 <del>$60</del></p>
                     </div>
-
+                    <button class="card-btn">Add to Cart <i class="fa-solid fa-cart-plus"></i></button>
                 </div>
                 <div class="product-card">
-                    <img src="./assets/pexels-nord6-1775285-removebg-preview.png" alt="">
+                    <img src="./assets/pexels-nord6-1775285-removebg-preview.png" alt="Macaron">
                     <div class="text">
-                        <h5>Maracon</h5>
-                        <p>$50 <del> $60</del></p>
+                        <h5>Macaron</h5>
+                        <p>$50 <del>$60</del></p>
                     </div>
-
+                    <button class="card-btn">Add to Cart <i class="fa-solid fa-cart-plus"></i></button>
                 </div>
-
             </div>
-        </div>
-        <!-- our chefs -->
-        <div class="chefs">
+        </section>
+
+        <!-- Chefs -->
+        <section id="chefs" class="chefs">
             <h2>// Team</h2>
             <h3>Meet Our Experienced Team</h3>
             <div class="cards">
                 <div class="card">
-                    <img src="./assets/pexels-cottonbro-4253302.jpg" alt="">
+                    <div class="card-img-wrap">
+                        <img src="./assets/pexels-cottonbro-4253302.jpg" alt="Mark Wilson">
+                        <div class="card-overlay">
+                            <div class="chef-socials">
+                                <span><i class="fa-brands fa-facebook"></i></span>
+                                <span><i class="fa-brands fa-instagram"></i></span>
+                                <span><i class="fa-brands fa-x-twitter"></i></span>
+                            </div>
+                        </div>
+                    </div>
                     <h4>Mark Wilson</h4>
                     <p>Founder</p>
                 </div>
                 <div class="card">
-                    <img src="./assets/pexels-jonathanborba-28703280.jpg" alt="">
+                    <div class="card-img-wrap">
+                        <img src="./assets/pexels-jonathanborba-28703280.jpg" alt="John Doe">
+                        <div class="card-overlay">
+                            <div class="chef-socials">
+                                <span><i class="fa-brands fa-facebook"></i></span>
+                                <span><i class="fa-brands fa-instagram"></i></span>
+                                <span><i class="fa-brands fa-x-twitter"></i></span>
+                            </div>
+                        </div>
+                    </div>
                     <h4>John Doe</h4>
                     <p>Cook</p>
                 </div>
                 <div class="card">
-                    <img src="./assets/pexels-mikhail-nilov-8093877.jpg" alt="">
+                    <div class="card-img-wrap">
+                        <img src="./assets/pexels-mikhail-nilov-8093877.jpg" alt="John Smith">
+                        <div class="card-overlay">
+                            <div class="chef-socials">
+                                <span><i class="fa-brands fa-facebook"></i></span>
+                                <span><i class="fa-brands fa-instagram"></i></span>
+                                <span><i class="fa-brands fa-x-twitter"></i></span>
+                            </div>
+                        </div>
+                    </div>
                     <h4>John Smith</h4>
                     <p>CEO</p>
                 </div>
-
             </div>
-        </div>
-        <!-- Contact Us -->
-        <div class="contact">
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="contact">
             <div class="overlay"></div>
             <div class="contactus">
                 <h2>// Contact Us</h2>
@@ -176,51 +185,78 @@
                     <div class="input">
                         <label for="email">Email</label>
                         <input type="email" id="email" placeholder="Enter Your Email">
-
                     </div>
                     <div class="input">
                         <label for="phone">Phone Number</label>
                         <input type="text" id="phone" placeholder="Enter Your Phone">
-
-                    </div>
-                    <div class="input">
-                        <label for="msg">Message</label>
-                        <input type="text" id="subject" placeholder="Subject">
-
                     </div>
                     <div class="input">
                         <label for="subject">Subject</label>
-                        <textarea name="msg" id="msg" placeholder="write a message"></textarea>
+                        <input type="text" id="subject" placeholder="Subject">
                     </div>
-                    <input type="submit" value="Submit">
+                    <div class="input full-width">
+                        <label for="msg">Message</label>
+                        <textarea name="msg" id="msg" placeholder="Write a message..."></textarea>
+                    </div>
+                    <input type="submit" value="Send Message">
                 </form>
             </div>
-
-        </div>
+        </section>
     </main>
 
     <footer>
-        <footer>
-            <p>&copy; 2026 Bater & Bake. All rights reserved.</p>
-        </footer>
-
+        <p>&copy; 2026 Batter & Bake. All rights reserved.</p>
     </footer>
+
+    <!-- Back to top -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fa-solid fa-chevron-up"></i>
+    </button>
+
     <script>
+        // Hamburger
         const hamburger = document.querySelector(".hamburger");
         const menuLinks = document.querySelector(".menu-links");
 
-        hamburger.addEventListener("click", () => {
-            menuLinks.style.display =
-                menuLinks.style.display === "flex" ? "none" : "flex";
-        });
-        window.addEventListener("scroll", function () {
-            const navbar = document.querySelector(".fixed-nav");
+        hamburger.addEventListener("click", () => menuLinks.classList.toggle("open"));
 
-            if (window.scrollY > 50) {  // trigger after 50px scroll
-                navbar.classList.add("scrolled");
-            } else {
-                navbar.classList.remove("scrolled");
-            }
+        document.addEventListener("click", (e) => {
+            if (!hamburger.contains(e.target) && !menuLinks.contains(e.target))
+                menuLinks.classList.remove("open");
+        });
+
+        // Navbar scroll + back-to-top visibility
+        window.addEventListener("scroll", () => {
+            document.querySelector(".fixed-nav").classList.toggle("scrolled", window.scrollY > 50);
+            document.getElementById("backToTop").classList.toggle("visible", window.scrollY > 400);
+
+            // Active nav highlight
+            let current = "";
+            document.querySelectorAll("section[id]").forEach((sec) => {
+                if (window.scrollY >= sec.offsetTop - 100) current = sec.id;
+            });
+            document.querySelectorAll(".menu-links p[data-scroll]").forEach((item) => {
+                item.classList.toggle("active", item.dataset.scroll === current);
+            });
+        });
+
+        // Smooth scroll helper
+        function smoothScrollTo(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            window.scrollTo({ top: el.offsetTop - 70, behavior: "smooth" });
+            menuLinks.classList.remove("open");
+        }
+
+        // Attach to all data-scroll elements
+        document.querySelectorAll("[data-scroll]").forEach((el) => {
+            el.style.cursor = "pointer";
+            el.addEventListener("click", () => smoothScrollTo(el.dataset.scroll));
+        });
+
+        // Back to top
+        document.getElementById("backToTop").addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
         });
     </script>
 </body>

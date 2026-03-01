@@ -7,7 +7,7 @@
   --primaryfont: "Montserrat", sans-serif;
 }
 
-/* Reset */
+/* ─── Reset ─────────────────────────────────────── */
 * {
   margin: 0;
   padding: 0;
@@ -26,13 +26,15 @@ button {
   background: none;
   cursor: pointer;
 }
+html {
+  scroll-behavior: smooth;
+}
 
-/* Header */
+/* ─── Static Nav ─────────────────────────────────── */
 header {
   width: 100%;
 }
 
-/* Top info bar */
 .static-nav {
   background: var(--secondary-color);
   color: var(--alt-color);
@@ -56,7 +58,25 @@ header {
   margin-right: 5px;
 }
 
-/* Main navbar */
+/* Social icons hover */
+.social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  transition:
+    background 0.3s,
+    transform 0.3s;
+  cursor: pointer;
+}
+.social-icon:hover {
+  background: var(--primary-color);
+  transform: scale(1.2) rotate(8deg);
+}
+
+/* ─── Fixed Nav ─────────────────────────────────── */
 .fixed-nav {
   height: 70px;
   width: 100%;
@@ -74,73 +94,94 @@ header {
   transition:
     background-color 0.4s,
     box-shadow 0.4s,
-    padding 0.3s ease;
+    margin 0.3s ease;
 }
 .fixed-nav.scrolled {
-  background-color: var(--heading-text); /* color after scroll */
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  background-color: var(--heading-text);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
   margin-top: 0;
 }
 .fixed-nav .logo p {
   font-family: "Dancing Script", cursive;
   font-size: 32px;
   color: var(--primary-color);
-  font-weight: weight;
-  font-style: normal;
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+.fixed-nav .logo p:hover {
+  opacity: 0.8;
+  transform: scale(1.05);
 }
 
 .menu-links {
   display: flex;
   gap: 20px;
   align-items: center;
-  cursor: pointer;
-  transition: all 1s ease-in-out;
 }
 .menu-links p {
   padding: 5px 10px;
-  transition: 0.3s;
+  position: relative;
+  transition:
+    color 0.3s,
+    transform 0.3s;
+}
+/* underline slide-in effect */
+.menu-links p::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 70%;
+  height: 2px;
+  background: var(--primary-color);
+  transition: transform 0.3s ease;
 }
 .menu-links p:hover {
   color: var(--primary-color);
-  transition: all 1s ease-in-out;
-  transform: scale(1.1);
+  transform: translateY(-2px);
 }
-.call-container {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.menu-links p:hover::after {
+  transform: translateX(-50%) scaleX(1);
 }
-.call-us {
-  display: flex;
-  flex-direction: column;
-  font-size: 14px;
+.menu-links p.active {
+  color: var(--primary-color);
 }
+.menu-links p.active::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
 .hamburger {
   display: none;
   font-size: 24px;
+  color: var(--alt-color);
+  transition: transform 0.3s;
 }
+.hamburger:hover {
+  transform: scale(1.15);
+  color: var(--primary-color);
+}
+
+/* ─── Hero ─────────────────────────────────────── */
 main .hero {
   position: relative;
   height: 100vh;
+  min-height: 500px;
   background: url("./assets/pexels-mdsnmdsnmdsn-192933.jpg") center/cover
     no-repeat;
   display: flex;
   align-items: center;
   justify-content: center;
-
   text-align: center;
   overflow: hidden;
 }
-
 .hero .overlay,
 main .about .img .overlay,
 main .contact .overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: var(--secondary-color); /* Black overlay with 50% opacity */
+  inset: 0;
+  background-color: var(--secondary-color);
   z-index: 1;
   opacity: 0.6;
 }
@@ -149,11 +190,12 @@ main .contact .overlay {
   font-weight: bold;
   display: flex;
   flex-direction: column;
-  width: 700px;
+  width: 90%;
+  max-width: 700px;
   gap: 20px;
   text-align: center;
-  justify-content: center;
   z-index: 2;
+  padding: 0 15px;
 }
 .hero .hero-content h5 {
   font-size: 22px;
@@ -162,62 +204,117 @@ main .hero-content h1 {
   font-family: "Dancing Script", cursive;
   font-size: 52px;
   color: var(--body-color);
-  font-weight: weight;
-  font-style: normal;
 }
 main .hero-content p {
-  font-size: 20px;
+  font-size: 18px;
 }
+
+/* Hero Buttons */
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.btn-primary,
+.btn-secondary {
+  padding: 13px 32px;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s,
+    background 0.25s,
+    color 0.25s;
+  border: 2px solid var(--primary-color);
+}
+.btn-primary {
+  background: var(--primary-color);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: #cf8510;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(233, 152, 21, 0.45);
+}
+.btn-secondary {
+  background: transparent;
+  color: #fff;
+}
+.btn-secondary:hover {
+  background: var(--primary-color);
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(233, 152, 21, 0.35);
+}
+
+/* ─── About ─────────────────────────────────────── */
 main .about {
-  margin-top: 50px;
+  margin-top: 60px;
   display: flex;
   justify-content: center;
   gap: 50px;
-  padding: 20px;
+  padding: 40px 20px;
   flex-wrap: wrap;
 }
 main .about .img {
   position: relative;
-  width: 600px;
+  width: 100%;
+  max-width: 600px;
   height: 400px;
   background: url("./assets/pexels-nishida-12287228.jpg") center/cover no-repeat;
   display: flex;
   align-items: center;
   justify-content: center;
-  text-align: center;
   overflow: hidden;
+  border-radius: 8px;
+  transition: transform 0.4s;
+}
+main .about .img:hover {
+  transform: scale(1.02);
 }
 main .about .text {
-  width: 700px;
-  height: 400px;
+  width: 100%;
+  max-width: 600px;
   display: flex;
   flex-direction: column;
   align-items: start;
   justify-content: space-between;
+  gap: 20px;
 }
 main .about .text .quality {
   display: flex;
-  gap: 20px;
+  gap: 15px;
   flex-wrap: wrap;
 }
-main .about .text .quality p {
-  gap: 20px;
-  display: flex;
-}
 main .about .text .quality span {
-  width: 250px;
-  padding: 10px 0px;
-  background-color: #e99815;
+  width: 220px;
+  padding: 10px 0;
+  background-color: var(--primary-color);
   border-radius: 20px;
   color: #fff;
   font-weight: bold;
   text-align: center;
+  font-size: 14px;
+  cursor: default;
+  transition:
+    background 0.3s,
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+main .about .text .quality span:hover {
+  background: var(--secondary-color);
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px rgba(66, 46, 13, 0.3);
 }
 main .about .text h2,
 .menu h2,
 .chefs h2,
 main .contact .contactus h2 {
-  color: #e99815;
+  color: var(--primary-color);
 }
 main .about .text h3,
 main .about .text p {
@@ -225,22 +322,24 @@ main .about .text p {
   font-size: 16px;
 }
 main .about .text h3 {
-  font-size: 48px;
+  font-size: 36px;
   text-transform: capitalize;
   color: var(--secondary-color);
 }
+
+/* ─── Menu ─────────────────────────────────────── */
 .menu,
 .chefs {
   width: 100%;
-  padding: 20px;
+  padding: 40px 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: 50px;
+  margin-top: 30px;
 }
 .menu h3,
 .chefs h3 {
-  font-size: 48px;
+  font-size: 36px;
   text-transform: capitalize;
   color: var(--secondary-color);
   text-align: center;
@@ -254,53 +353,86 @@ main .about .text h3 {
   align-items: center;
   justify-content: center;
 }
+
+/* Product card */
 .menu .cards .product-card {
   background-color: var(--alt-color);
-  width: 250px;
-  height: 300px;
+  width: 220px;
   display: flex;
   flex-direction: column;
   align-items: center;
   border-radius: 20px;
-  transition: all 1s ease-in-out;
+  padding-top: 12px;
+  padding-bottom: 14px;
+  gap: 10px;
+  transition:
+    background 0.4s,
+    transform 0.35s,
+    box-shadow 0.35s;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
 }
 .menu .cards .product-card:hover {
   background-color: var(--primary-color);
-  transform: scale(1.1);
-  transition: all 1s ease-in-out;
+  transform: translateY(-8px) scale(1.04);
+  box-shadow: 0 16px 36px rgba(233, 152, 21, 0.35);
 }
 .menu .cards .product-card img {
-  width: 200px;
-  height: 200px;
+  width: 170px;
+  height: 170px;
+  object-fit: contain;
+  transition: transform 0.4s;
 }
-.chefs .cards .card img {
-  width: 250px;
-  height: 300px;
-  border-radius: 10px;
+.menu .cards .product-card:hover img {
+  transform: scale(1.08) rotate(-2deg);
 }
+
 .menu .cards .product-card .text {
   background-color: var(--body-color);
   width: 90%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  height: 70px;
+  gap: 5px;
+  height: 65px;
   justify-content: center;
-  border-radius: 20px;
-  box-shadow: 0 4px 12px var(--primary-color);
-  color: #e99815;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(233, 152, 21, 0.25);
+  color: var(--primary-color);
   font-weight: bold;
 }
-
-.menu .cards .product-card .text h5,
-.chefs .cards h3 {
-  font-size: 22px;
-  color: #332104;
+.menu .cards .product-card .text h5 {
+  font-size: 16px;
+  color: var(--heading-text);
 }
+
+/* Card add-to-cart button */
+.card-btn {
+  display: none;
+  padding: 8px 20px;
+  border-radius: 20px;
+  background: var(--secondary-color);
+  color: #fff;
+  font-size: 13px;
+  font-weight: bold;
+  gap: 6px;
+  align-items: center;
+  border: none;
+  cursor: pointer;
+  transition:
+    background 0.3s,
+    transform 0.25s;
+}
+.menu .cards .product-card:hover .card-btn {
+  display: flex;
+}
+.card-btn:hover {
+  background: var(--heading-text);
+  transform: scale(1.05);
+}
+
+/* ─── Chefs ─────────────────────────────────────── */
 .chefs .cards .card {
-  width: 300px;
-  height: 400px;
+  width: 270px;
   border: 1px solid var(--primary-color);
   display: flex;
   flex-direction: column;
@@ -308,167 +440,364 @@ main .about .text h3 {
   border-radius: 10px;
   padding: 10px;
   gap: 10px;
+  transition:
+    transform 0.35s,
+    box-shadow 0.35s;
 }
+.chefs .cards .card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 36px rgba(233, 152, 21, 0.25);
+}
+
+/* Image wrapper with overlay */
+.card-img-wrap {
+  position: relative;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.card-img-wrap img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s;
+}
+.chefs .cards .card:hover .card-img-wrap img {
+  transform: scale(1.07);
+}
+
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(66, 46, 13, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.chefs .cards .card:hover .card-overlay {
+  opacity: 1;
+}
+
+.chef-socials {
+  display: flex;
+  gap: 14px;
+}
+.chef-socials span {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  cursor: pointer;
+  transform: translateY(20px);
+  opacity: 0;
+  transition:
+    transform 0.35s,
+    opacity 0.35s,
+    background 0.25s;
+}
+.chef-socials span:nth-child(2) {
+  transition-delay: 0.05s;
+}
+.chef-socials span:nth-child(3) {
+  transition-delay: 0.1s;
+}
+.chefs .cards .card:hover .chef-socials span {
+  transform: translateY(0);
+  opacity: 1;
+}
+.chef-socials span:hover {
+  background: #fff;
+  color: var(--primary-color);
+}
+
 .chefs .cards .card h4 {
-  font-size: 22px;
+  font-size: 20px;
   color: var(--heading-text);
-  font-weight: 100;
+  font-weight: 600;
 }
 .chefs .cards .card p {
   font-weight: bold;
   color: var(--heading-text);
 }
+
+/* ─── Contact ─────────────────────────────────────── */
 main .contact {
   position: relative;
-  height: auto;
-  background: url("./assets//pexels-quan-nguy-n-1712492518-29349521.jpg")
+  background: url("./assets/pexels-quan-nguy-n-1712492518-29349521.jpg")
     center/cover no-repeat;
   display: flex;
   align-items: center;
   justify-content: center;
-
   text-align: center;
   overflow: hidden;
+  padding: 60px 20px;
 }
 main .contact .contactus {
-  margin-top: 10px;
-
-  width: 800px;
+  width: 100%;
+  max-width: 800px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 50px;
+  gap: 30px;
   z-index: 2;
 }
 main .contact .contactus h3 {
-  font-size: 48px;
+  font-size: 36px;
   text-transform: capitalize;
   color: var(--alt-color);
 }
 main .contact .contactus form {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
   gap: 20px;
   color: var(--primary-color);
-  font-size: 22px;
-  align-items: center;
+  font-size: 18px;
+  align-items: flex-end;
   justify-content: center;
-  margin-bottom: 20px;
+  width: 100%;
+  padding-bottom: 20px;
 }
 main .contact .contactus form .input {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  gap: 6px;
 }
 main .contact .contactus form .input input {
-  width: 350px;
-  padding: 20px;
+  width: 340px;
+  padding: 14px;
   background-color: #ffedcd;
-  border: none;
+  border: 2px solid transparent;
   border-radius: 10px;
+  font-size: 15px;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+  outline: none;
+}
+main .contact .contactus form .input input:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(233, 152, 21, 0.2);
+}
+main .contact .contactus form .input.full-width {
+  width: 100%;
+  max-width: 700px;
 }
 main .contact .contactus form textarea {
-  width: 730px;
-  padding: 20px;
+  width: 100%;
+  padding: 14px;
   background-color: #ffedcd;
-  border: none;
+  border: 2px solid transparent;
   border-radius: 10px;
   height: 150px;
+  font-size: 15px;
+  resize: vertical;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+  outline: none;
+}
+main .contact .contactus form textarea:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(233, 152, 21, 0.2);
 }
 main .contact .contactus form input[type="submit"] {
-  padding: 15px;
+  padding: 14px;
   background-color: var(--primary-color);
-  width: 300px;
-  border: none;
+  width: 280px;
   border-radius: 25px;
   color: var(--body-color);
-  font-size: 22px;
+  font-size: 18px;
   font-weight: bold;
+  cursor: pointer;
+  transition:
+    background 0.3s,
+    transform 0.25s,
+    box-shadow 0.25s;
+  border: 2px solid var(--primary-color);
 }
+main .contact .contactus form input[type="submit"]:hover {
+  background: #cf8510;
+  transform: translateY(-3px);
+}
+
+/* ─── Footer ─────────────────────────────────────── */
 footer {
   width: 100%;
-
-  background-color: #e99815;
+  background-color: var(--primary-color);
   color: #fff;
-  align-items: center;
   text-align: center;
-  margin: auto;
-  font-size: 22px;
+  padding: 18px 20px;
+  font-size: 18px;
 }
-/* Responsive */
+
+/* ─── Back to Top ─────────────────────────────────── */
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  color: #fff;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 0.35s,transform 0.35s, 0.25s;
+  z-index: 999;
+}
+.back-to-top.visible {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateY(0);
+}
+.back-to-top:hover {
+  background: var(--secondary-color);
+  transform: translateY(-4px);
+}
+
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════ */
+
+/* ≤ 992px */
 @media (max-width: 992px) {
   .static-nav {
     flex-direction: column;
     text-align: center;
     gap: 5px;
   }
+  main .about .text h3 {
+    font-size: 28px;
+  }
+  .menu h3,
+  .chefs h3 {
+    font-size: 28px;
+  }
+  main .contact .contactus h3 {
+    font-size: 28px;
+  }
 }
 
+/* ≤ 768px */
 @media (max-width: 768px) {
   .fixed-nav .logo p {
     font-size: 26px;
   }
-  .menu-links {
-    display: none;
-    width: 200px;
-    height: 300px;
-    top: 100px;
-    right: 10px;
-    position: absolute;
-    background-color: #fff;
-    color: var(--secondary-color);
-    border-radius: 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-around;
+  .fixed-nav {
+    margin-top: 35px;
+  }
+  .fixed-nav.scrolled {
+    margin-top: 0;
   }
 
   .hamburger {
     display: block;
-    color: var(--alt-color);
   }
-  .fixed-nav {
-    margin-top: 40px;
+
+  .menu-links {
+    display: none;
+    position: absolute;
+    top: 70px;
+    right: 10px;
+    width: 200px;
+    background-color: #fff;
+    color: var(--secondary-color);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    flex-direction: column;
+    align-items: center;
+    padding: 15px 0;
+    gap: 0;
+    z-index: 999;
   }
-  .call-container {
+  .menu-links.open {
+    display: flex;
+  }
+  .menu-links p {
+    color: var(--secondary-color);
+    font-size: 16px;
     width: 100%;
-    justify-content: space-between;
+    text-align: center;
+    padding: 12px 0;
+  }
+  .menu-links p::after {
+    display: none;
+  }
+  .menu-links p:hover {
+    transform: none;
+    background: var(--alt-color);
+  }
+  .menu-links p.active {
+    color: var(--primary-color);
+    background: var(--alt-color);
+  }
+
+  .hero .hero-content h5 {
+    font-size: 18px;
+  }
+  main .hero-content h1 {
+    font-size: 38px;
+  }
+  main .hero-content p {
+    font-size: 15px;
+  }
+
+  main .about {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    margin-top: 40px;
+    padding: 30px 20px;
+  }
+  main .about .img {
+    width: 100%;
+    height: 280px;
+  }
+  main .about .text {
+    width: 100%;
+    height: auto;
+    align-items: center;
+    text-align: center;
+  }
+  main .about .text .quality {
+    justify-content: center;
+  }
+
+  main .contact .contactus form .input input {
+    width: 100%;
+    min-width: 260px;
+    max-width: 400px;
   }
 }
 
-@media (max-width: 480px) {
-  .static-nav {
-    font-size: 12px;
+/* ≤ 360px */
+@media (max-width: 360px) {
+  .fixed-nav .logo p {
+    font-size: 18px;
   }
-  .menu-links p {
-    font-size: 16px;
+  main .hero-content h1 {
+    font-size: 24px;
   }
-  .call-us span {
-    font-size: 12px;
+  .menu .cards .product-card {
+    width: 140px;
   }
-  main .about .text,
-  main .about .quality {
-    text-align: center;
-    align-items: center;
-    justify-content: center;
-    margin-top: 60px;
-  }
-  main .about .text h3 {
-    font-size: 32px;
-  }
-  .menu {
-    margin-top: 100px;
-  }
-  main .contact .contactus {
-    width: 300px;
-  }
-  main .contact {
-    height: auto;
-  }
-  main .contact .contactus .form .input input,
-  main .contact .contactus .form .input textarea {
-    width: 250px;
+  .menu .cards .product-card img {
+    width: 110px;
+    height: 110px;
   }
 }
